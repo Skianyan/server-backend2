@@ -8,58 +8,62 @@ Lista de comandos permitidos aplicando en el archivo /etc/sudoers, esta lista se
 # Control de instalación de paquetes.
 Denegar la instalación de cualquier paquete de entorno gráfico. (XFCE, KDE, etc)
 
-- Crear archivo de preferencias de instalación
-sudo nano /etc/apt/preferences.d/no-gui
+Crear archivo de preferencias de instalación
 
-- Agregar paquetes restringidos, ej:
-Package: ubuntu-desktop*
-Pin: release *
+- sudo nano /etc/apt/preferences.d/no-gui
+
+Agregar paquetes restringidos, ej:
+
+- Package: ubuntu-desktop*  
+Pin: release *  
 Pin-Priority: -1
 
 
 # Restricción sobre el sistema de archivos.
 Limitar al usuario a solamente su propio directorio home, con solo permisos de lectura fuera de esta a travez de los comandos 'chmod' y 'chown'
 
-- Restricción a home
-chmod 750 /home/usuario_restringido
+Restricción a home
+
+- chmod 750 /home/usuario_restringido  
 chown usuario_restringido:usuario_restringido /home/usuario_restringido
 
-- Restringir folders 
-chmod 750 /root
+Restringir folders 
+
+- chmod 750 /root  
 chmod 750 /etc
 
 # Limite de recursos del usuario.
 Se limitó el espacio que puede utilizar del disco duro el usuario en cuestión, por medio de un quota.
 
-- Se instala el paquete quota
+Se instala el paquete quota
 
-sudo apt install quota
+- sudo apt install quota
 
-- Preparamos el disco para poder habilitar quotas
+Preparamos el disco para poder habilitar quotas
 
-sudo nano /etc/fstab
+- sudo nano /etc/fstab
 
-- Agregamos grpquota
+Agregamos grpquota
 
-UUID=xxxx-xxxx  /home  ext4  defaults,usrquota,grpquota  0  2
+- UUID=xxxx-xxxx  /home  ext4  defaults,usrquota,grpquota  0  2
 
-- Guardamos y remontamos el disco
+Guardamos y remontamos el disco
 
-sudo mount -o remount /home
+- sudo mount -o remount /home
 
-- Generamos los archivos de quotas
+Generamos los archivos de quotas
 
-sudo quotacheck -cum /
+- sudo quotacheck -cum /  
 sudo quotaon /
 
-- Abrimos el archivo de edicion de quotas
+Abrimos el archivo de edicion de quotas
 
-sudo edquota -u exampleuser
+- sudo edquota -u exampleuser
 
-- Definimos los limites de disco (soft = warning, hard = bloqueo), cada bloque representa 1KB, asi que para limitar a 1.2GB sería así
+Definimos los limites de disco (soft = warning, hard = bloqueo), cada bloque representa 1KB, asi que para limitar a 1.2GB sería así
 
-  Filesystem   blocks     soft      hard   inodes   soft   hard
-  /dev/sda1     2048  1000000    1200000       10      0      0
+  - Filesystem   blocks     soft      hard   inodes   soft   hard  
+  /dev/sda1     2048     1000000    1200000       10      0      0
 
 
 Creditos:
